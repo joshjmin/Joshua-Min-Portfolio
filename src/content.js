@@ -290,6 +290,101 @@ export const allCases = [
   },
 
   {
+    slug: "dr-screening",
+    name: "Diabetic Retinopathy Screening",
+    role: "Deep learning project, solo",
+    when: "Sep – Dec 2026, APS360",
+    summary:
+      "A deep learning model that reads a photo of the back of the eye and flags diabetic retinopathy that needs a specialist. I trained it at one hospital in India, then tested it unchanged at clinics in India, France and China to find out where it breaks, and why.",
+    cover: { src: "projects/retina/cover.jpg", alt: "A retinal photo and the colour-normalized version the model sees, where blood vessels and yellow lesions stand out", photo: true },
+    glance: [
+      ["Role", "Solo: data pipeline, models, experiments and final report"],
+      ["Data", "About 9,500 photos from four public datasets in three countries"],
+      ["Model", "ResNet-18 pretrained on ImageNet, fine-tuned in PyTorch"],
+      ["Results", "AUC 0.98 at the training hospital and 0.85–0.95 at three unseen datasets, plus a fix for why it misses cases at new clinics"],
+    ],
+    sections: [
+      {
+        title: "The problem",
+        body: [
+          "Diabetic retinopathy is a leading cause of preventable blindness. Catching it early prevents most vision loss, but screening needs an eye specialist to read photos of the retina, and specialists are scarce.",
+          "AI screeners can match specialists at the hospital they were trained on, but they often get worse at a new clinic with a different camera and different patients. That gap is what decides whether a screener is safe to deploy, so I set out to measure it and understand it.",
+        ],
+      },
+      {
+        title: "The data",
+        lead: true,
+        list: [
+          "Four datasets, three countries. APTOS (India) for training and tuning, IDRiD (India) and Messidor-2 (France) as outside tests, and DDR (China) locked away as the final test.",
+          "Careful cleaning. Perceptual hashing found 159 duplicate photos. In 29% of APTOS duplicate pairs, the same photo had been given different grades, a reminder that the labels themselves are noisy.",
+          "One pipeline for every photo. Each image is cropped to the retina, resized to 384×384 and colour-normalized, so lesions stand out and camera colours matter less.",
+          "Bugs found by looking. A first duplicate check matched different eyes and would have deleted 2,218 photos, and tracing one false alarm revealed that half of one dataset had been cropped badly. Both were caught by checking examples by eye.",
+        ],
+      },
+      {
+        title: "What I built",
+        body: [
+          "The final model is a ResNet-18 pretrained on ImageNet, with a small head I designed, fine-tuned to output the chance that an eye needs referral. A threshold, set so the model catches 90% of referable eyes at the training hospital, turns that score into “refer” or “rescreen.”",
+          "To find out what actually mattered, I compared it with a random forest on hand-crafted colour features, a CNN trained from scratch, and versions without colour normalization or without data augmentation. Each neural network setup was trained three times, because one run can be lucky.",
+        ],
+      },
+      {
+        title: "How well it ranks",
+        body: ["AUC measures how well a model ranks sick eyes above healthy ones: 1.0 is perfect and 0.5 is chance. Averages over three training runs:"],
+        tables: [
+          { head: ["Test set", "Random forest", "CNN from scratch", "ResNet-18 (final)"], rows: [
+            ["APTOS (training hospital, India)", "0.91", "0.98", "0.98"],
+            ["IDRiD (new clinic, India)", "0.56", "0.95", "0.95"],
+            ["Messidor-2 (France)", "0.45", "0.78", "0.85"],
+            ["DDR (China, tested once)", "–", "–", "0.88"],
+          ] },
+        ],
+        bodyAfter: [
+          "The random forest falls to chance at new clinics because it learned each clinic's colours, not the disease. ImageNet pretraining was the only change that clearly helped at new clinics; colour normalization and augmentation made no measurable difference.",
+        ],
+      },
+      {
+        title: "What I found",
+        lead: true,
+        list: [
+          "The ranking held up, but the decision didn't. At the training hospital the model catches 91% of referable eyes. In France and China, the same threshold catches only 36% and 28%, missing mostly moderate cases.",
+          "The cause is a shift in scores. At new clinics the model is less confident, so its scores drop. A threshold tuned at home ends up far too strict elsewhere.",
+          "The fix is cheap. If a new clinic labels about 100 of its own photos and sets its own threshold, the model catches about 89% of referable eyes again at every new site. The cost is more false alarms where the camera differs most.",
+        ],
+        imgs: [{ src: "projects/retina/local-calibration.png", alt: "Chart: with the training hospital's threshold, the model catches 28 to 78% of referable eyes at new clinics; after a clinic labels 25 to 200 of its own photos, it catches about 85 to 90%, while the share of healthy eyes cleared drops to about 52 to 87%", caption: "Setting the threshold at each clinic brings sensitivity back to about 90%" }],
+      },
+      {
+        title: "Keeping the final test honest",
+        body: [
+          "I made the cropping fix after looking at results from two test sets, so those were no longer fully clean tests. Before downloading DDR, I wrote down the exact model, threshold, preprocessing and metrics, then evaluated it once.",
+          "DDR confirmed the pattern from the other clinics: AUC 0.88, with the same threshold problem and the same fix. Because the plan was fixed first, nothing about DDR could have shaped the model.",
+        ],
+      },
+      {
+        title: "What I learned",
+        lead: true,
+        ordered: true,
+        list: [
+          "One run can mislead. Identical training runs differed by up to 0.06 AUC, and a single unlucky run made augmentation look important until three runs showed it wasn't.",
+          "A good average can hide a bad decision. Ranking quality alone said the model transferred well; looking at its actual decisions showed it would miss most patients at a new clinic.",
+          "Look at the data, not just the numbers. Both of the biggest bugs were found by checking examples by eye.",
+          "Fix the test plan before you look. Writing down the DDR protocol first is what makes that final number trustworthy.",
+        ],
+      },
+      {
+        title: "What's next",
+        list: [
+          "Fixes that need no labels, like adapting the model's normalization statistics to each new camera",
+          "Training on photos from several clinics at once",
+          "Checking how the model does for different patient groups, once datasets report them",
+        ],
+        note: "The retina images on this page are from IDRiD (Porwal et al., 2018), CC BY 4.0. The other datasets' licences don't allow republishing their images.",
+      },
+    ],
+    tech: "Python, PyTorch, torchvision, scikit-learn, OpenCV, imagehash, NumPy, pandas, matplotlib, Google Colab (T4 GPU), LaTeX",
+  },
+
+  {
     slug: "book-device",
     name: "Suction Wedge for Book Conservation",
     role: "Team lead, client project for E.J. Pratt Library",
@@ -593,6 +688,7 @@ export const experience = [
 ].map((e) => ({ ...bySlug(e.slug), ...e }));
 
 export const projects = [
+  { slug: "dr-screening", img: "projects/retina/card.jpg", card: "A deep learning model that screens retinal photos for eye disease. I tested it in three countries and found why it misses cases at new clinics." },
   { slug: "book-device", img: "projects/book/card.jpg", card: "A suction wedge for a library client. Our prototype dried treated pages in 2 minutes instead of 12½." },
   { slug: "spatia", img: "projects/spatia/card.jpg", card: "A C++ map app for tourists. I owned the roadmap, we shipped all 5 milestones on time and ranked 6th of 62 teams." },
   { slug: "hexahertz", img: "projects/hexahertz/card.jpg", more: true, card: "A real-time song analyzer on an FPGA: live BPM, energy and four VGA visual modes. I built the keyboard controls and the board's displays." },
