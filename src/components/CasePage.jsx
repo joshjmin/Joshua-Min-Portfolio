@@ -10,7 +10,6 @@ const reduceMotion = typeof matchMedia !== "undefined" && matchMedia("(prefers-r
 function Cover({ c }) {
   const v = c.cover;
   const ref = useRef(null);
-  if (v.kind === "ats") return <AtsSummary />;
   useEffect(() => {
     // React doesn't reliably set the muted attribute, and browsers only autoplay muted video.
     const el = ref.current;
@@ -18,6 +17,7 @@ function Cover({ c }) {
     el.muted = true;
     if (!reduceMotion) el.play().catch(() => {});
   }, []);
+  if (v.kind === "ats") return <AtsSummary />;
   if (v.video)
     return (
       <video
