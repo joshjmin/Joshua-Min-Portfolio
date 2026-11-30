@@ -309,10 +309,26 @@ export const allCases = [
     ],
     sections: [
       {
+        title: "Why I picked this",
+        body: [
+          "This one is personal. Diabetes runs in my family, and I lost my grandfather to it. Diabetic retinopathy is one of its most common complications, and it often has no symptoms until vision is already at risk, so regular screening is what catches it in time.",
+          "I wanted to work on screening, and on the question that decides whether it actually reaches people: does an AI screener still work at a clinic it wasn't built for?",
+        ],
+      },
+      {
         title: "The problem",
         body: [
           "Diabetic retinopathy is a leading cause of preventable blindness. Catching it early prevents most vision loss, but screening needs an eye specialist to read photos of the retina, and specialists are scarce.",
           "AI screeners can match specialists at the hospital they were trained on, but they often get worse at a new clinic with a different camera and different patients. That gap is what decides whether a screener is safe to deploy, so I set out to measure it and understand it.",
+        ],
+      },
+      {
+        title: "The user and what success means",
+        lead: true,
+        list: [
+          "The user. A clinic or screening program without an eye specialist, deciding who to send for a full eye exam.",
+          "A target that matches the cost of being wrong. A missed referral can cost someone's sight, so the goal was to catch 90% of referable eyes and accept some false alarms. Plain accuracy would also mislead, because the share of patients with the disease ranged from 26% to 63% across clinics.",
+          "Ranking and decisions, measured separately. AUC shows how well the model orders patients from most to least likely sick; sensitivity and specificity at the chosen threshold show what a clinic would actually experience.",
         ],
       },
       {
@@ -354,6 +370,7 @@ export const allCases = [
           "The ranking held up, but the decision didn't. At the training hospital the model catches 91% of referable eyes. In France and China, the same threshold catches only 36% and 28%, missing mostly moderate cases.",
           "The cause is a shift in scores. At new clinics the model is less confident, so its scores drop. A threshold tuned at home ends up far too strict elsewhere.",
           "The fix is cheap. If a new clinic labels about 100 of its own photos and sets its own threshold, the model catches about 89% of referable eyes again at every new site. The cost is more false alarms where the camera differs most.",
+          "The trade-off belongs to the clinic. In France, getting back to 90% meant referring about half of the healthy eyes, which means more work for specialists. How much of that a program can absorb is its call, so I'd make local calibration an onboarding step: before going live, a clinic labels 100–200 of its own photos and picks its operating point.",
         ],
         imgs: [{ src: "projects/retina/local-calibration.png", alt: "Chart: with the training hospital's threshold, the model catches 28 to 78% of referable eyes at new clinics; after a clinic labels 25 to 200 of its own photos, it catches about 85 to 90%, while the share of healthy eyes cleared drops to about 52 to 87%", caption: "Setting the threshold at each clinic brings sensitivity back to about 90%" }],
       },
