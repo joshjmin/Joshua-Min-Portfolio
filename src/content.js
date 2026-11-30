@@ -688,9 +688,9 @@ export const experience = [
 ].map((e) => ({ ...bySlug(e.slug), ...e }));
 
 export const projects = [
-  { slug: "dr-screening", img: "projects/retina/card.jpg", card: "A deep learning model that screens retinal photos for eye disease. I tested it in three countries and found why it misses cases at new clinics." },
-  { slug: "book-device", img: "projects/book/card.jpg", card: "A suction wedge for a library client. Our prototype dried treated pages in 2 minutes instead of 12½." },
   { slug: "spatia", img: "projects/spatia/card.jpg", card: "A C++ map app for tourists. I owned the roadmap, we shipped all 5 milestones on time and ranked 6th of 62 teams." },
+  { slug: "book-device", img: "projects/book/card.jpg", card: "A suction wedge for a library client. Our prototype dried treated pages in 2 minutes instead of 12½." },
+  { slug: "dr-screening", img: "projects/retina/card.jpg", card: "A deep learning model that screens retinal photos for eye disease. I tested it in three countries and found why it misses cases at new clinics." },
   { slug: "hexahertz", img: "projects/hexahertz/card.jpg", more: true, card: "A real-time song analyzer on an FPGA: live BPM, energy and four VGA visual modes. I built the keyboard controls and the board's displays." },
   { slug: "wall-breaker", img: "projects/wallbreaker/card.jpg", more: true, card: "A Breakout game built entirely in Verilog on an FPGA, with a VGA display and keyboard controls." },
   { slug: "aeromix", img: "projects/aeromix/card.jpg", more: true, card: "A DJ glove built at MakeUofT that controls Ableton Live with hand gestures." },
