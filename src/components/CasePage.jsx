@@ -102,6 +102,15 @@ export function CasePage({ c }) {
                   Watch the Demo Video
                 </a>
               )}
+              {c.links && (
+                <div className="hero-links">
+                  {c.links.map((l, k) => (
+                    <a key={l.href} className={`btn sm ${k === 0 ? "btn-light" : "btn-ghost"}`} href={l.href} target="_blank" rel="noopener">
+                      {l.label} <Icon name="arrow" size={14} />
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
             {c.cover && <Cover c={c} />}
           </div>

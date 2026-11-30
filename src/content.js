@@ -296,6 +296,10 @@ export const allCases = [
     when: "Sep – Dec 2026, APS360",
     summary:
       "A deep learning model that reads a photo of the back of the eye and flags diabetic retinopathy that needs a specialist. I trained it at one hospital in India, then tested it unchanged at clinics in India, France and China to find out where it breaks, and why.",
+    links: [
+      { label: "Read the Final Report", href: "projects/retina/Joshua_Min_APS360_Final_Report.pdf" },
+      { label: "Open the Notebook in Colab", href: "https://colab.research.google.com/github/joshjmin/Joshua-Min-Portfolio/blob/main/public/projects/retina/APS360_DR_Screening.ipynb" },
+    ],
     cover: { src: "projects/retina/cover.jpg", alt: "A retinal photo and the colour-normalized version the model sees, where blood vessels and yellow lesions stand out", photo: true },
     glance: [
       ["Role", "Solo: data pipeline, models, experiments and final report"],
@@ -378,7 +382,7 @@ export const allCases = [
           "Training on photos from several clinics at once",
           "Checking how the model does for different patient groups, once datasets report them",
         ],
-        note: "The retina images on this page are from IDRiD (Porwal et al., 2018), CC BY 4.0. The other datasets' licences don't allow republishing their images.",
+        note: "The retina images on this page are from IDRiD (Porwal et al., 2018), CC BY 4.0. The other datasets' licences don't allow republishing their images, so the public report and notebook leave those photos out.",
       },
     ],
     tech: "Python, PyTorch, torchvision, scikit-learn, OpenCV, imagehash, NumPy, pandas, matplotlib, Google Colab (T4 GPU), LaTeX",

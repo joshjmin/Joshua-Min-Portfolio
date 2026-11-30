@@ -156,6 +156,7 @@ mark.verify { background: var(--mark); color: var(--ink); padding: 0 3px; border
 .case-hero h1 { font-size: clamp(36px, 5.5vw, 60px); line-height: 1.05; font-weight: 800; letter-spacing: -0.035em; }
 .case-hero .lead { font-size: clamp(17px, 1.8vw, 20px); max-width: 52ch; }
 .code-link { margin-top: 22px; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .demo-link { margin-left: 10px; }
 .cover-video.portrait { aspect-ratio: 9 / 16; max-height: 560px; width: auto; justify-self: center; background: #111; }
 .btn-outline { color: var(--ink); background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgba(15,21,48,.05); }
