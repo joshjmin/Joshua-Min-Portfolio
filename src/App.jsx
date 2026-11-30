@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { cases } from "./content";
 import { Home } from "./components/Home";
 import { CasePage } from "./components/CasePage";
@@ -29,5 +30,15 @@ export default function App() {
     }
   }, [hash, current]);
 
-  return current ? <CasePage c={current} /> : <Home />;
+  // The site switches pages with #links, so tell Vercel Web Analytics which page is showing:
+  // each write-up counts as its own page (/kinnor, /dr-screening, ...); the home page and its
+  // section links (#projects, #about) all count as "/".
+  const page = current ? `/${current.slug}` : "/";
+
+  return (
+    <>
+      <Analytics route={page} path={page} />
+      {current ? <CasePage c={current} /> : <Home />}
+    </>
+  );
 }
